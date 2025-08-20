@@ -1,0 +1,48 @@
+---
+- name: Mise à jour et installation de paquets selon OS
+  hosts: servers
+  remote_user: alice
+  become: true
+
+  tasks:
+    - name: Mettre à jour les paquets (Fedora)
+      dnf:
+        name: "*"
+        state: latest
+      when: ansible_facts['os_family'] == "RedHat"
+
+    - name: Installer paquets Fedora
+      dnf:
+        name:
+          - docker
+          - docker-compose
+          - podman
+        state: present
+      when: ansible_facts['os_family'] == "RedHat"
+
+    - name: Mettre à jour les paquets (Arch)
+      pacman:
+        update_cache: yes
+        upgrade: yes
+      when: ansible_facts['os_family'] == "Archlinux"
+
+    - name: Installer paquets Arch
+      pacman:
+        name:
+          - nginx
+          - net-tools
+        state: present
+      when: ansible_facts['os_family'] == "Archlinux"
+
+    - name: Mettre à jour les paquets (Debian/Ubuntu)
+      apt:
+        update_cache: yes
+        upgrade: dist
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Installer paquets Debian
+      apt:
+        name:
+          - net-tools
+        state: present
+      when: ansible_facts['os_family'] == "Debian"

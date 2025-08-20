@@ -1,0 +1,50 @@
+all:
+  children:
+    servers:
+      children:
+        webservers:
+          hosts:
+            debian:
+              ansible_user: alice
+              ansible_password: alice1234
+              ansible_host_key_checking: False
+              ansible_ssh_private_key_file: /home/vagrant/.ssh/id_rsa
+            archlinux:
+              ansible_user: alice
+              ansible_password: alice1234
+              ansible_ssh_private_key_file: ~/.ssh/id_rsa
+              aansible_host_key_checking: False
+              ansible_python_interpreter: /usr/bin/python3
+        dnsservers:
+          hosts:
+            fedora:
+              ansible_user: alice
+              ansible_password: alice1234
+              aansible_host_key_checking: False
+              ansible_ssh_private_key_file: ~/.ssh/id_rsa
+
+
+# all:
+#   children:
+#     servers:
+#       children:
+#         webservers:
+#           hosts:
+#             debian:
+#               ansible_user: vagrant
+#               ansible_password: vagrant
+#               ansible_host_key_checking: False
+#               ansible_ssh_private_key_file: /home/vagrant/.ssh/ansible_key
+#             archlinux:
+#               ansible_user: vagrant
+#               ansible_password: vagrant
+#               ansible_ssh_private_key_file: ~/.ssh/ansible_key
+#               aansible_host_key_checking: False
+#               ansible_python_interpreter: /usr/bin/python3
+#         dnsservers:
+#           hosts:
+#             fedora:
+#               ansible_user: vagrant
+#               ansible_password: vagrant
+#               aansible_host_key_checking: False
+#               ansible_ssh_private_key_file: ~/.ssh/ansible_key

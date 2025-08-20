@@ -1,0 +1,21 @@
+all:
+  vars:
+    ansible_user: alice
+    ansible_ssh_private_key_file: ~/.ssh/ansible_key
+    ansible_python_interpreter: /usr/bin/python3
+  children:
+    servers:
+      children:
+        webservers:
+          hosts:
+            debian12:
+              #ansible_host: 192.168.2.23
+            archlinux:
+              #ansible_host: 192.168.2.22
+              ansible_python_interpreter: /usr/bin/python3
+        dnsservers:
+          hosts:
+            fedora:
+              #ansible_host: 192.168.2.21
+              ansible_python_interpreter: /usr/bin/python3
+

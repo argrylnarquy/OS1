@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  drupal:
+    image: drupal:10-apache
+    container_name: drupal_app
+    ports:
+      - "80:80"           # accessible depuis l’extérieur
+    depends_on:
+      - db
+    environment:
+      DRUPAL_DB_HOST: db
+      DRUPAL_DB_NAME: drupal
+      DRUPAL_DB_USER: drupal
+      DRUPAL_DB_PASSWORD: drupalpass
+    volumes:
+      - drupal_data:/var/www/html/modules
+      - drupal_data:/var/www/html/profiles
+      - drupal_data:/var/www/html/themes
+      - drupal_data:/var/www/html/sites
+
+  db:
+    image: mariadb:10.6
+    container_name: drupal_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: drupal
+      MYSQL_USER: drupal
+      MYSQL_PASSWORD: drupalpass
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - db_data:/var/lib/mysql
+    expose:
+      - "3306"             # visible seulement dans le réseau interne docker-compose
+    networks:
+      - default
+
+volumes:
+  drupal_data:
+  db_data:
